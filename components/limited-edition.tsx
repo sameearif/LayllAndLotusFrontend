@@ -34,33 +34,30 @@ export function LimitedEdition() {
         <div className="grid items-center gap-16 lg:grid-cols-[minmax(0,640px)_minmax(320px,1fr)] lg:gap-20">
           <div className="order-2 lg:order-1">
             <div className="relative">
-              <div
-                className="absolute -left-5 top-10 hidden h-[65%] w-[38%] lg:block"
-                style={{ backgroundColor: "rgba(255,255,255,0.45)" }}
-              />
-
               <div className="relative z-10 grid grid-cols-12 gap-4 md:gap-5">
                 {RIVIERA_FEATURES.map((feature) => (
                   <article key={feature.label} className={`${feature.className} group`}>
                     <Link href={feature.href} className="block">
                       <div
-                        className="overflow-hidden p-3 md:p-4"
+                        className="p-3 md:p-4"
                         style={{ backgroundColor: "var(--surface-container-low)" }}
                       >
-                        <Image
-                          src={feature.image}
-                          alt={feature.alt}
-                          width={900}
-                          height={1125}
-                          className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                        />
+                        <div className="overflow-hidden">
+                          <Image
+                            src={feature.image}
+                            alt={feature.alt}
+                            width={900}
+                            height={1125}
+                            className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                          />
+                        </div>
+                        <span
+                          className="mt-4 block text-[10px] uppercase"
+                          style={{ fontFamily: "var(--font-sans)", letterSpacing: "0.18em", color: "var(--on-surface-variant)" }}
+                        >
+                          {feature.label}
+                        </span>
                       </div>
-                      <span
-                        className="mt-4 block text-[10px] uppercase"
-                        style={{ fontFamily: "var(--font-sans)", letterSpacing: "0.18em", color: "var(--on-surface-variant)" }}
-                      >
-                        {feature.label}
-                      </span>
                     </Link>
                   </article>
                 ))}

@@ -37,7 +37,8 @@ export function Nav() {
       }}
     >
       {/* ── Three-column grid: left links | brand | right links + icons ── */}
-      <div className="grid items-center px-10 md:px-14 py-[16px] max-w-[1440px] mx-auto"
+      <div
+        className="relative flex items-center justify-end px-5 py-[16px] max-w-[1440px] mx-auto md:grid md:px-14"
         style={{ gridTemplateColumns: "1fr auto 1fr" }}
       >
 
@@ -52,8 +53,8 @@ export function Nav() {
         </div>
 
         {/* ── Centre: brand name — true visual anchor ── */}
-        <div className="flex justify-center px-6">
-          <Link href="/" aria-label="Layll & Lotus — Home">
+        <div className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 md:flex md:justify-center md:px-6">
+          <Link href="/" aria-label="Layll & Lotus — Home" className="block">
             <span
               className={brandWordmark.className}
               style={{
@@ -70,71 +71,85 @@ export function Nav() {
           </Link>
         </div>
 
-        {/* ── Right: Our Story + icons ── */}
-        <div className="flex items-center justify-end gap-8">
+        {/* ── Right: desktop links/icons, mobile auth only ── */}
+        <div className="flex items-center justify-end md:min-w-0">
+          <div className="hidden md:flex items-center gap-8">
+            <Link href="/technical-specs" className="nav-lux-link">
+              Our Story
+            </Link>
 
-          {/* Text link */}
-          <Link href="/technical-specs" className="hidden md:block nav-lux-link">
-            Our Story
-          </Link>
+            <span
+              style={{
+                width: "1px",
+                height: "14px",
+                backgroundColor: "var(--primary)",
+                opacity: 0.15,
+                flexShrink: 0,
+              }}
+            />
 
-          {/* Hairline divider */}
-          <span
-            className="hidden md:block"
-            style={{
-              width: "1px",
-              height: "14px",
-              backgroundColor: "var(--primary)",
-              opacity: 0.15,
-              flexShrink: 0,
-            }}
-          />
+            <div className="flex items-center gap-[18px]">
+              <button
+                type="button"
+                onClick={openSearch}
+                className="nav-icon-btn"
+                aria-label="Search"
+              >
+                <Search style={{ width: "15px", height: "15px" }} strokeWidth={1.25} />
+              </button>
 
-          {/* Icon cluster */}
-          <div className="flex items-center gap-[18px]">
-            <button
-              type="button"
-              onClick={openSearch}
-              className="nav-icon-btn"
-              aria-label="Search"
-            >
-              <Search style={{ width: "15px", height: "15px" }} strokeWidth={1.25} />
-            </button>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={() => logout()}
+                  className="nav-lux-link"
+                >
+                  Sign Out
+                </button>
+              ) : (
+                <Link href="/auth/login" className="nav-icon-btn" aria-label="Account">
+                  <User style={{ width: "15px", height: "15px" }} strokeWidth={1.25} />
+                </Link>
+              )}
 
+              <Link href="/cart" className="relative nav-icon-btn" aria-label="Shopping bag">
+                <ShoppingBag style={{ width: "15px", height: "15px" }} strokeWidth={1.25} />
+                {itemCount > 0 && (
+                  <span
+                    className="absolute flex items-center justify-center rounded-full text-white"
+                    style={{
+                      top: "-7px",
+                      right: "-8px",
+                      width: "14px",
+                      height: "14px",
+                      fontSize: "8px",
+                      fontWeight: 600,
+                      fontFamily: "var(--font-sans)",
+                      backgroundColor: "var(--primary)",
+                    }}
+                  >
+                    {itemCount > 9 ? "9+" : itemCount}
+                  </span>
+                )}
+              </Link>
+            </div>
+          </div>
+
+          <div className="md:hidden">
             {user ? (
               <button
                 type="button"
                 onClick={() => logout()}
-                className="nav-lux-link"
+                className="nav-icon-btn"
+                aria-label="Sign out"
               >
-                Sign Out
+                <User style={{ width: "15px", height: "15px" }} strokeWidth={1.25} />
               </button>
             ) : (
               <Link href="/auth/login" className="nav-icon-btn" aria-label="Account">
                 <User style={{ width: "15px", height: "15px" }} strokeWidth={1.25} />
               </Link>
             )}
-
-            <Link href="/cart" className="relative nav-icon-btn" aria-label="Shopping bag">
-              <ShoppingBag style={{ width: "15px", height: "15px" }} strokeWidth={1.25} />
-              {itemCount > 0 && (
-                <span
-                  className="absolute flex items-center justify-center rounded-full text-white"
-                  style={{
-                    top: "-7px",
-                    right: "-8px",
-                    width: "14px",
-                    height: "14px",
-                    fontSize: "8px",
-                    fontWeight: 600,
-                    fontFamily: "var(--font-sans)",
-                    backgroundColor: "var(--primary)",
-                  }}
-                >
-                  {itemCount > 9 ? "9+" : itemCount}
-                </span>
-              )}
-            </Link>
           </div>
         </div>
 
