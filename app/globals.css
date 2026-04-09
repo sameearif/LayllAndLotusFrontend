@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ═══════════════════════════════════════════════════
+   BABAZZARO — Design System
+   Inspired by "The Coastal Estate" reference
+   Palette: warm cream · muted blue-grey · terracotta · sage
+═══════════════════════════════════════════════════ */
+
+@theme inline {
+  --color-background:              var(--background);
+  --color-foreground:              var(--foreground);
+  --font-sans:                     var(--font-sans);
+  --font-serif:                    var(--font-serif);
+  /* Brand tokens */
+  --color-primary:                 var(--primary);
+  --color-primary-dim:             var(--primary-dim);
+  --color-on-primary:              var(--on-primary);
+  --color-secondary:               var(--secondary);
+  --color-tertiary:                var(--tertiary);
+  --color-surface:                 var(--surface);
+  --color-surface-container:       var(--surface-container);
+  --color-surface-container-low:   var(--surface-container-low);
+  --color-surface-container-high:  var(--surface-container-high);
+  --color-on-surface:              var(--on-surface);
+  --color-on-surface-variant:      var(--on-surface-variant);
+  --color-outline:                 var(--outline);
+  --color-outline-variant:         var(--outline-variant);
+  /* Shadcn compat */
+  --color-card:                    var(--card);
+  --color-card-foreground:         var(--card-foreground);
+  --color-popover:                 var(--popover);
+  --color-popover-foreground:      var(--popover-foreground);
+  --color-primary-foreground:      var(--primary-foreground);
+  --color-secondary-foreground:    var(--secondary-foreground);
+  --color-muted:                   var(--muted);
+  --color-muted-foreground:        var(--muted-foreground);
+  --color-accent:                  var(--accent);
+  --color-accent-foreground:       var(--accent-foreground);
+  --color-destructive:             var(--destructive);
+  --color-border:                  var(--border);
+  --color-input:                   var(--input);
+  --color-ring:                    var(--ring);
+  --color-sidebar:                 var(--sidebar);
+  --color-sidebar-foreground:      var(--sidebar-foreground);
+  --color-sidebar-primary:         var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent:          var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border:          var(--sidebar-border);
+  --color-sidebar-ring:            var(--sidebar-ring);
+  --radius-sm:                     calc(var(--radius) - 4px);
+  --radius-md:                     calc(var(--radius) - 2px);
+  --radius-lg:                     var(--radius);
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* ── Core palette (Lyall & Lotus) ── */
+  --primary:               #002046;   /* deep navy        */
+  --primary-dim:           #003580;   /* hover state      */
+  --on-primary:            #ffffff;
+  --secondary:             #4e6356;   /* sage green       */
+  --tertiary:              #875a42;   /* terracotta       */
+  --surface:               #fcf9f4;   /* warm cream       */
+  --surface-container-low: #f6f3ee;
+  --surface-container:     #f0ede9;   /* section bg       */
+  --surface-container-high:#ebe8e3;
+  --on-surface:            #1c1c19;   /* body text        */
+  --on-surface-variant:    #44474e;   /* muted text       */
+  --outline:               #74777f;
+  --outline-variant:       #c4c6cf;   /* borders          */
+
+  /* ── Shadcn/UI compat ── */
+  --background:            #fcf9f4;
+  --foreground:            #1c1c19;
+  --card:                  #fcf9f4;
+  --card-foreground:       #1c1c19;
+  --popover:               #fcf9f4;
+  --popover-foreground:    #1c1c19;
+  --primary-foreground:    #ffffff;
+  --secondary-foreground:  #1c1c19;
+  --muted:                 #f0ede9;
+  --muted-foreground:      #44474e;
+  --accent:                #f0ede9;
+  --accent-foreground:     #1c1c19;
+  --destructive:           oklch(0.577 0.245 27.325);
+  --border:                #c4c6cf;
+  --input:                 #c4c6cf;
+  --ring:                  #002046;
+  --sidebar:               #fcf9f4;
+  --sidebar-foreground:    #1c1c19;
+  --sidebar-primary:       #002046;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent:        #f0ede9;
+  --sidebar-accent-foreground: #1c1c19;
+  --sidebar-border:        #c4c6cf;
+  --sidebar-ring:          #002046;
+}
+
+/* ═══════════════════════════════════════════════════
+   Base styles
+═══════════════════════════════════════════════════ */
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  body {
+    font-family: var(--font-sans), 'Manrope', sans-serif;
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  button, a, [role="button"], select,
+  [data-slot="select-trigger"],
+  [data-slot="pagination-link"] { cursor: pointer; }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif), 'Noto Serif', Georgia, serif;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   Typography utilities
+═══════════════════════════════════════════════════ */
+.font-headline {
+  font-family: var(--font-serif), 'Noto Serif', Georgia, serif;
+}
+.font-body {
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+}
+.font-label {
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+}
+
+/* Label: tiny caps, widest tracking */
+.label-caps {
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+/* Price in terracotta */
+.price-tag {
+  color: var(--tertiary);
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════
+   Scrollbar
+═══════════════════════════════════════════════════ */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ═══════════════════════════════════════════════════
+   Buttons
+═══════════════════════════════════════════════════ */
+.btn-primary {
+  display: inline-block;
+  background-color: var(--primary);
+  color: #fff;
+  padding: 14px 40px;
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid var(--primary);
+  transition: background-color 0.28s ease;
+  border-radius: 2px;
+}
+.btn-primary:hover { background-color: var(--primary-dim); border-color: var(--primary-dim); }
+
+.btn-outline {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--on-surface);
+  padding: 14px 40px;
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid var(--outline-variant);
+  transition: border-color 0.28s ease, color 0.28s ease;
+  border-radius: 2px;
+}
+.btn-outline:hover { border-color: var(--on-surface); color: var(--on-surface); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  transition: color 0.22s ease;
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: 4px;
+}
+.btn-ghost:hover { color: var(--primary); border-color: var(--primary); }
+
+/* ═══════════════════════════════════════════════════
+   Form inputs — underline style
+═══════════════════════════════════════════════════ */
+.input-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--outline-variant);
+  padding: 12px 0;
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 14px;
+  color: var(--on-surface);
+  outline: none;
+  transition: border-color 0.22s ease;
+}
+.input-field::placeholder { color: var(--outline); font-weight: 300; }
+.input-field:focus { border-color: var(--primary); }
+
+.input-label {
+  display: block;
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-bottom: 6px;
+}
+
+/* Grouped bordered input (checkout/auth) */
+.input-group {
+  border: 1px solid var(--outline-variant);
+  border-radius: 2px;
+}
+.input-group-row {
+  border-bottom: 1px solid var(--outline-variant);
+}
+.input-group-row:last-child { border-bottom: none; }
+.input-group-inner-label {
+  display: block;
+  padding: 12px 16px 0;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.input-group-input {
+  width: 100%;
+  padding: 4px 16px 12px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 14px;
+  color: var(--on-surface);
+}
+.input-group-input::placeholder { color: var(--outline); font-weight: 300; }
+
+/* ═══════════════════════════════════════════════════
+   Nav links
+═══════════════════════════════════════════════════ */
+
+/* Legacy – kept for other pages */
+.nav-link {
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  transition: color 0.22s ease;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--primary); }
+
+/* Luxury navbar text links */
+.nav-lux-link {
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  transition: color 0.22s ease;
+  white-space: nowrap;
+}
+.nav-lux-link:hover { color: var(--primary); }
+
+/* Luxury navbar icon buttons */
+.nav-icon-btn {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  opacity: 0.45;
+  transition: opacity 0.22s ease;
+}
+.nav-icon-btn:hover { opacity: 1; }
+
+/* ═══════════════════════════════════════════════════
+   Footer
+═══════════════════════════════════════════════════ */
+.footer-link {
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  opacity: 0.55;
+  transition: color 0.22s ease, opacity 0.22s ease;
+}
+.footer-link:hover { color: var(--tertiary); opacity: 1; }
+
+/* ═══════════════════════════════════════════════════
+   Product card
+═══════════════════════════════════════════════════ */
+.product-card-img { transition: transform 0.7s ease; }
+.product-card:hover .product-card-img { transform: scale(1.05); }
+
+/* ═══════════════════════════════════════════════════
+   Category tile hover
+═══════════════════════════════════════════════════ */
+.cat-tile-img { transition: transform 0.7s ease; }
+.cat-tile:hover .cat-tile-img { transform: scale(1.06); }
+
+/* ═══════════════════════════════════════════════════
+   Dropdown item hover
+═══════════════════════════════════════════════════ */
+.dropdown-item { transition: background-color 0.2s ease; }
+.dropdown-item:hover { background-color: var(--surface-container); }
+
+/* ═══════════════════════════════════════════════════
+   Section divider rule
+═══════════════════════════════════════════════════ */
+.rule { border-color: var(--outline-variant); opacity: 0.5; }
+
+/* ═══════════════════════════════════════════════════
+   Pagination overrides
+═══════════════════════════════════════════════════ */
+[data-slot="pagination-link"] {
+  font-family: var(--font-sans), 'Manrope', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  border-radius: 2px;
+  border-color: var(--outline-variant);
+}
+[data-slot="pagination-link"][data-active="true"] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
